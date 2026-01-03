@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Raider · Edge AI Finder</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <h1>AI Raider · Edge AI Finder</h1>
+        <p class="sub">抓取 AI 前沿图文知识（GitHub Trending / HackerNoon #ai / Anthropic Engineering）并入库</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <div class="row">
+          <div class="field">
+            <label>来源</label>
+            <div id="sources" class="sources"></div>
+            <div class="hint">至少选择一个来源</div>
+          </div>
+          <div class="field">
+            <label>每个来源数量</label>
+            <input id="limit" type="number" min="1" max="50" value="5" />
+            <label class="checkbox">
+              <input id="translate" type="checkbox" checked />
+              翻译为中文（DeepSeek）
+            </label>
+            <label class="checkbox">
+              <input id="force" type="checkbox" />
+              强制重爬（覆盖同 URL）
+            </label>
+            <button id="crawlBtn" class="btn primary">开始抓取</button>
+          </div>
+          <div class="field">
+            <label>搜索</label>
+            <input id="q" placeholder="标题 / 内容关键词…" />
+            <button id="refreshBtn" class="btn">刷新列表</button>
+          </div>
+        </div>
+
+        <div id="jobBox" class="job hidden"></div>
+        <pre id="jobLog" class="job-log hidden"></pre>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <div class="panel-title">知识库</div>
+          <div id="items" class="items"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">详情</div>
+          <div id="detail" class="detail empty">选择左侧条目查看</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

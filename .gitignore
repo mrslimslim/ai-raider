@@ -1,0 +1,18 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local logs
+uvicorn.*.log
+
+# Knowledge base (keep folder via knowledge/.gitkeep)
+knowledge/*
+!knowledge/.gitkeep
+node_modules/
+
+# Local job/runtime artifacts
+.cache/
